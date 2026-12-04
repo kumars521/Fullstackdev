@@ -5778,6 +5778,41 @@ div.WordSection1
 p.MsoNormal
 	{margin-left:202.5pt;}
 </style>
+
+<style>
+  body { margin:0 0 0 270px; padding:24px; font-family:Aptos,Segoe UI,sans-serif; max-width:1000px; }
+  #topicnav { position:fixed; top:0; left:0; width:250px; height:100vh; overflow:auto;
+              background:#0F4761; padding:12px; box-sizing:border-box; }
+  #topicnav a { display:block; color:#fff; text-decoration:none; font-size:13px; padding:6px 8px; border-radius:4px; }
+  #topicnav a:hover { background:#1b6a8f; }
+  section { margin-bottom:28px; }
+  details { border:1px solid #d0d7de; border-radius:6px; margin:6px 0; padding:0 12px; }
+  details[open] { background:#fafbfc; }
+  summary { cursor:pointer; padding:10px 0; font-weight:600; }
+  summary h2 { display:inline; font-size:16px; color:#0F4761; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const root = document.querySelector('div.WordSection1') || document.body;
+  const nav = document.createElement('nav'); nav.id = 'topicnav';
+  let topic = null, box = null, n = 0;
+  [...root.children].forEach(el => {
+    if (el.tagName === 'H1') {
+      topic = document.createElement('section'); topic.id = 't' + (++n);
+      root.insertBefore(topic, el); topic.appendChild(el); box = null;
+      const a = document.createElement('a'); a.href = '#' + topic.id;
+      a.textContent = el.textContent.trim(); nav.appendChild(a);
+    } else if (!topic) { return; }
+    else if (el.tagName === 'H2') {
+      box = document.createElement('details');
+      const s = document.createElement('summary'); s.appendChild(el);
+      box.appendChild(s); topic.appendChild(box);
+    } else { (box || topic).appendChild(el); }
+  });
+  document.body.prepend(nav);
+});
+</script>
+
 <![endif]>
 </head>
 
